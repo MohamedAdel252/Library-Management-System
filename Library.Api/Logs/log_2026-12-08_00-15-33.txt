@@ -1,0 +1,4 @@
+﻿=== Session Started: Tuesday, 2026-12-08 00:15:33 ===
+[Tuesday, 2026-12-08 00:15:38] INFO | User Logged In | UserId: 2 | Email: cashier@library.com | Role: Cashier
+[Tuesday, 2026-12-08 00:16:30] INFO | Book Borrowed | BookId: 2 | Title: Domain Modeling Made Functional | Customer: Nono (01234567896) | Method: Stripe
+[Tuesday, 2026-12-08 00:16:34] INFO | Book Returned | BookId: 2 | Title: Domain Modeling Made Functional | Customer: Nono (01234567896)

@@ -1,0 +1,3 @@
+﻿=== Session Started: Tuesday, 2026-12-08 00:25:20 ===
+[Tuesday, 2026-12-08 00:25:21] INFO | User Logged In | UserId: 1 | Email: admin@library.com | Role: Admin
+[Tuesday, 2026-12-08 00:25:31] INFO | Book Updated | BookId: 3 | Title: Designing Data-Intensive Applications

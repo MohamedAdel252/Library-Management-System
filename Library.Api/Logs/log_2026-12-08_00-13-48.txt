@@ -1,0 +1,6 @@
+﻿=== Session Started: Tuesday, 2026-12-08 00:13:48 ===
+[Tuesday, 2026-12-08 00:13:55] INFO | User Logged In | UserId: 2 | Email: cashier@library.com | Role: Cashier
+[Tuesday, 2026-12-08 00:14:27] INFO | Book Borrowed | BookId: 3 | Title: Designing Data-Intensive Applications | Customer: Desha (01234567897) | Method: Cash
+[Tuesday, 2026-12-08 00:14:30] INFO | Book Returned | BookId: 3 | Title: Designing Data-Intensive Applications | Customer: Desha (01234567897)
+[Tuesday, 2026-12-08 00:14:36] INFO | User Logged In | UserId: 1 | Email: admin@library.com | Role: Admin
+[Tuesday, 2026-12-08 00:14:43] INFO | Book Updated | BookId: 3 | Title: Designing Data-Intensive Applications
