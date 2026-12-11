@@ -1,0 +1,20 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+	 <UseWindowsForms>true</UseWindowsForms>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="LibraryApiClient.fs" />
+    <Compile Include="LoginForm.fs" />
+    <Compile Include="MainForm.fs" />
+    <Compile Include="Program.fs.fs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Library.Shared\Library.Shared.fsproj" />
+  </ItemGroup>
+
+</Project>
