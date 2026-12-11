@@ -1,0 +1,60 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<Folder Include="Controllers\" />
+		<Content Include="logs\library_logs.txt" />
+		<Folder Include="FileHandling\" />
+		<Folder Include="Logs\" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Compile Include="FileHandling\IFileLogger.fs" />
+		<Compile Include="FileHandling\FileLogger.fs" />
+		
+		<Compile Include="Data\Entities.fs" />
+		<Compile Include="Data\LibraryDbContext.fs" />
+
+		<Compile Include="repositories\interfaces\IUserRepository.fs" />
+		<Compile Include="Repositories\Interfaces\IBookRepository.fs" />
+		<Compile Include="Repositories\Interfaces\IBorrowingRepository.fs" />
+		<Compile Include="repositories\implementations\UserRepository.fs" />
+		<Compile Include="Repositories\Implementations\BookRepository.fs" />
+		<Compile Include="Repositories\Implementations\BorrowingRepository.fs" />
+
+		<Compile Include="services\interfaces\IUserService.fs" />
+		<Compile Include="Services\Interfaces\IBookService.fs" />
+		<Compile Include="Services\Interfaces\IBorrowingService.fs" />
+		<Compile Include="services\implementations\UserService.fs" />
+		<Compile Include="Services\Implementations\BookService.fs" />
+		<Compile Include="Services\Implementations\BorrowingService.fs" />
+
+		<Compile Include="controllers\UsersController.fs" />
+		<Compile Include="controllers\BooksController.fs" />
+		<Compile Include="controllers\BorrowingsController.fs" />
+
+		<Compile Include="Program.fs" />
+	</ItemGroup>
+
+	<ItemGroup />
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.15" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.15">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+		<PackageReference Include="Stripe.net" Version="53.2.0" />
+		<PackageReference Include="Swashbuckle.AspNetCore.Swagger" Version="11.0.1" />
+		<PackageReference Include="Swashbuckle.AspNetCore.SwaggerGen" Version="11.0.1" />
+		<PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" Version="11.0.1" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Library.Shared\Library.Shared.fsproj" />
+	</ItemGroup>
+
+</Project>
