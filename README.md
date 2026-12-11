@@ -70,44 +70,39 @@
 
 ## 🏗️ System Architecture
 
-```mermaid
-flowchart LR
-    subgraph Client ["🖥️ Library.Desktop (Windows Forms)"]
-        UI["LoginForm & MainForm"]
-        HttpClient["LibraryApiClient"]
-        UI --> HttpClient
-    end
-
-    subgraph Core ["🧠 Library.Shared (Pure Functional Core)"]
-        Domain["DomainTypes.fs<br/>(Immutable Records & DUs)"]
-        Rules["LibraryRules.fs<br/>(Pure Business Logic)"]
-        DTOs["DTOs.fs & Mappers"]
-    end
-
-    subgraph Server ["⚙️ Library.Api (ASP.NET Core .NET 10)"]
-        Controllers["REST Controllers<br/>(Users, Books, Borrowings)"]
-        Services["Service Layer<br/>(Validation & Orchestration)"]
-        Repos["EF Core Repositories"]
-        Logger["FileLogger<br/>(Thread-Safe System.IO)"]
-
-        Controllers --> Services
-        Services --> Repos
-        Services --> Logger
-    end
-
-    subgraph External ["🗄️ Persistence & External Services"]
-        SQL[("SQL Server<br/>LibraryManagementDb")]
-        Stripe(("Stripe Checkout API"))
-        Logs[("Logs/*.txt")]
-    end
-
-    HttpClient -- "HTTP / JSON + X-User-Role" --> Controllers
-    Repos --> SQL
-    Services -- "Stripe.NET SDK" --> Stripe
-    Logger -- "UTF-8 Append + lock" --> Logs
-
-    Core -.-> Client
-    Core -.-> Server
+```text
++-----------------------------------------------------------------------------------+
+|                        LIBRARY.SHARED (Pure Functional Core)                      |
+|   [ DomainTypes.fs ]  --->  [ LibraryRules.fs ]  --->  [ DTOs.fs & Mappers ]      |
++-----------------------------------------------------------------------------------+
+          ^                                                               ^
+          | (Immutable Domain Models & Pure Rules)                        |
+          |                                                               |
++-----------------------------------+           +-----------------------------------+
+|  LIBRARY.DESKTOP (Windows Forms)  |           |   LIBRARY.API (ASP.NET Core 10)   |
+|                                   |           |                                   |
+|  +-----------------------------+  |           |  +-----------------------------+  |
+|  |   LoginForm & MainForm      |  |           |  |       REST Controllers      |  |
+|  +-----------------------------+  |           |  | (Users, Books, Borrowings)  |  |
+|                 |                 |           |  +-----------------------------+  |
+|                 v                 |           |                 |                 |
+|  +-----------------------------+  | HTTP/JSON |                 v                 |
+|  |      LibraryApiClient       |--+---------->|  +-----------------------------+  |
+|  +-----------------------------+  | + Role    |  |        Service Layer        |  |
+|                                   |  Header   |  | (Validation, RBAC, Stripe)  |  |
++-----------------------------------+           |  +-----------------------------+  |
+                                                |        |        |        |        |
+                         +----------------------+        |        |        +--------+
+                         v                               v                          v
+            +-------------------------+     +-------------------------+     +---------------+
+            |   EF Core Repositories  |     |   FileLogger (lock)     |     | Stripe.NET    |
+            +-------------------------+     +-------------------------+     +---------------+
+                         |                               |                          |
+                         v                               v                          v
+            +-------------------------+     +-------------------------+     +---------------+
+            |       SQL Server        |     |     Logs/log_*.txt      |     |    Stripe     |
+            |  (LibraryManagementDb)  |     |  (UTF-8 Audit Logs)     |     |   Checkout    |
+            +-------------------------+     +-------------------------+     +---------------+
 ```
 
 ---
